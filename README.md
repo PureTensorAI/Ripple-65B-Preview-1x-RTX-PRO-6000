@@ -189,3 +189,15 @@ The weights and Ricursive's plugin files are Apache-2.0 (see the model cards). T
 redistributed here. The scripts in this repository are MIT.
 
 By [PureTensor](https://puretensor.ai). Results are posted on X as [@Dataphil3](https://x.com/Dataphil3).
+
+### Dependency integrity (v0.2.2)
+
+`requirements.in` preserves the measured Python 3.12 Linux x86_64 package versions. PyTorch-family wheels are bound to explicit upstream URLs; other packages use PyPI only. `requirements.lock` includes SHA-256 hashes and installation requires them, with no cross-index candidate search. The frozen environment is installed with `--no-deps` so the resolver cannot introduce unrecorded packages.
+
+Regenerate the hashes without upgrading versions:
+
+```sh
+uv pip compile requirements.in --no-deps --generate-hashes --prerelease allow --python-version 3.12 --python-platform x86_64-manylinux_2_34 --default-index https://pypi.org/simple -o requirements.lock
+```
+
+This integrity update does not constitute a new GPU benchmark or change the recorded benchmark results.

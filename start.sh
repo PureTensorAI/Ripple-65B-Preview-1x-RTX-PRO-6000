@@ -82,8 +82,7 @@ if ! "$VENV/bin/python" -c "import sglang, torch; assert sglang.__version__ == '
   command -v uv >/dev/null || { echo "Need uv: curl -LsSf https://astral.sh/uv/install.sh | sh" >&2; exit 1; }
   echo ">> creating $VENV from requirements.lock (SGLang 0.5.19, torch 2.13.0+cu130; about 10 GB)"
   [ -x "$VENV/bin/python" ] || uv venv --python 3.12 "$VENV"
-  VIRTUAL_ENV="$VENV" uv pip install --prerelease allow --index-strategy unsafe-best-match \
-    --extra-index-url https://download.pytorch.org/whl/cu130 -r "$HERE/requirements.lock"
+  VIRTUAL_ENV="$VENV" uv pip install --require-hashes --no-deps --default-index https://pypi.org/simple -r "$HERE/requirements.lock"
 fi
 
 # --- weights at the pinned revisions
