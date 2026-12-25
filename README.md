@@ -88,7 +88,8 @@ DeepSeek-V4.1-Flash on the same harness:
 - tok/s = tokens per step / seconds per step. On code-v1, 6.9 tokens land per step: 6.9 / 0.0516 s = 134 tok/s.
   Reasoning text is less predictable: 5.1 per step, 97.9 tok/s. The essay lands 3.9 per step and the
   1,000-line script 6.9.
-- Greedy verification is lossless: at temperature 0 the output is what the model alone would write.
+- Greedy verification is designed to be lossless: at temperature 0 the drafter only proposes tokens, and the model's own
+  check decides what is kept. We have not compared drafted and undrafted output token for token.
 
 **There is little left in flags.** A torch-profiler capture of 30 verify steps showed BF16 matrix multiplies (attention
 projections, output head, drafter) at 50% of GPU time and the FP4 MLP multiplies at 38%, both streaming at about
